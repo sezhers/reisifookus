@@ -33,18 +33,44 @@ export default defineConfig({
     defaultStrategy: 'viewport',
   },
 
-  // Native Fonts API: self-hosts + subsets + preloads Inter and generates
-  // metric-adjusted fallbacks. Injected via <Font /> in Layout.astro and
-  // consumed through the `--font-inter` CSS variable in CustomStyles.astro.
+  // `/blogi` instead of `/blogi/`: Cloudflare Pages serves `blogi.html` at the
+  // slashless URL used in links, canonicals and the sitemap, without a redirect.
+  build: { format: 'file' },
+
+  // Inter comes from the @fontsource-variable/inter package, so builds need no
+  // font CDN. `latin-ext` is needed for š and ž.
   fonts: [
     {
-      provider: fontProviders.fontsource(),
+      provider: fontProviders.local(),
       name: 'Inter',
       cssVariable: '--font-inter',
-      weights: ['100 900'],
-      styles: ['normal'],
-      subsets: ['latin'],
       fallbacks: ['sans-serif'],
+      options: {
+        variants: [
+          {
+            src: ['./node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2'],
+            weight: '100 900',
+            style: 'normal',
+            unicodeRange: [
+              'U+0-FF',
+              'U+131',
+              'U+152-153',
+              'U+2000-206F',
+              'U+20AC',
+              'U+2122',
+              'U+2191',
+              'U+2193',
+              'U+2212',
+            ],
+          },
+          {
+            src: ['./node_modules/@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2'],
+            weight: '100 900',
+            style: 'normal',
+            unicodeRange: ['U+100-130', 'U+132-151', 'U+154-1D4'],
+          },
+        ],
+      },
     },
   ],
 
@@ -56,17 +82,6 @@ export default defineConfig({
       iconDir: 'src/assets/icons',
       include: {
         tabler: ['*'],
-        'flat-color-icons': [
-          'template',
-          'gallery',
-          'approval',
-          'document',
-          'advertising',
-          'currency-exchange',
-          'voice-presentation',
-          'business-contact',
-          'database',
-        ],
       },
     }),
 

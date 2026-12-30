@@ -15,7 +15,7 @@ The six pages in `src/pages/landing/` are worked examples of the six common land
 
 1. Copy the landing page of the same type to a new file in `src/pages/landing/` (or `src/pages/` if it should not be listed under the "Landing" menu).
 2. Set `metadata`: `title` with the main keyword, `description` of at most 155 characters, `openGraph.type: 'website'`.
-3. Keep the layout `LandingLayout` (light header with the "Landing" menu) or switch to `PageLayout` for the full site header.
+3. Use `PageLayout`; pass a `header` slot if the page needs a reduced menu.
 4. Replace the copy section by section. Keep one `<h1>` (the hero) and give every section an `id` so buttons can link to it (`href: '#pricing'`).
 5. Point every button at a real destination: an anchor, a page, the repository. No `href="#"`.
 6. If the page has a form (`Contact` or `Newsletter`), connect it: see `configure-contact-form.md`.

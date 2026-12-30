@@ -17,6 +17,7 @@ import {
 import { findImage } from '~/utils/images';
 import { truncateAtWord } from '~/utils/utils';
 import type { MetaData } from '~/types';
+import BookingBox from '~/components/affiliate/BookingBox.astro';
 import RelatedPosts from '~/components/blog/RelatedPosts.astro';
 import Breadcrumbs from '~/components/common/Breadcrumbs.astro';
 import StructuredData from '~/components/common/StructuredData.astro';
@@ -80,8 +81,8 @@ const articleSchema = {
 };
 
 const breadcrumbs = [
-  { text: 'Home', href: getPermalink('/') },
-  ...(isBlogListRouteEnabled ? [{ text: 'Blog', href: getBlogPermalink() }] : []),
+  { text: 'Avaleht', href: getPermalink('/') },
+  ...(isBlogListRouteEnabled ? [{ text: 'Blogi', href: getBlogPermalink() }] : []),
   ...(post.category && isBlogCategoryRouteEnabled
     ? [{ text: post.category.title, href: getPermalink(post.category.slug, 'category') }]
     : []),
@@ -93,7 +94,7 @@ const breadcrumbs = [
   <StructuredData slot="head" schema={articleSchema} />
   <Breadcrumbs bar hideCurrent items={breadcrumbs} />
   <SinglePost post={{ ...post, image: image }} url={url}>
-    {post.Content && <post.Content />}
+    {post.Content && <post.Content components={{ BookingBox }} />}
   </SinglePost>
   <ToBlogLink />
   <RelatedPosts post={post} />
