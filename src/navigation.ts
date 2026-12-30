@@ -30,5 +30,5 @@ export const footerData = {
   ],
   secondaryLinks: [],
   socialLinks: [{ ariaLabel: 'RSS-voog', icon: 'tabler:rss', href: getAsset('/rss.xml') }],
-  footNote: `© ${new Date().getFullYear()} Red Hornet OÜ. Leht sisaldab partnerlinke, mis on märgitud sõnaga „Reklaam“.`,
+  footNote: `© ${new Date().getFullYear()} Red Hornet OÜ. Mõnes postituses on partnerlinke.`,
 };

@@ -18,7 +18,7 @@ Lehte majutab Cloudflare, mis töötleb lehe kuvamiseks ja kaitsmiseks tehnilisi
 
 ## Lingid Booking.com lehele
 
-Partnerlingis on kood, mille järgi Booking.com teab, et tulid Reisifookusest. Booking.com lehel kehtivad Booking.com enda küpsised ja privaatsustingimused. Loe lähemalt lehelt [Reklaam ja partnerlingid](/partnerlingid).
+Partnerlingis on kood, mille järgi Booking.com teab, et tulid Reisifookusest. Booking.com lehel kehtivad Booking.com enda küpsised ja privaatsustingimused. Loe lähemalt lehelt [Partnerlingid](/partnerlingid).
 
 ## Vastutav
 

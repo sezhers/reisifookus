@@ -1,6 +1,6 @@
 ---
-title: 'Reklaam ja partnerlingid'
-description: 'Kuidas Reisifookus partnerlinkidega raha teenib ja kuidas need lehel märgitud on.'
+title: 'Partnerlingid'
+description: 'Kuidas Reisifookus partnerlinkidega raha teenib ja kuidas need ära tunda.'
 layout: '~/layouts/MarkdownLayout.astro'
 ---
 
@@ -8,7 +8,7 @@ Reisifookuse postitustes on partnerlinke Booking.com lehele. Kui avad sellise li
 
 ## Kuidas partnerlingi ära tunned
 
-Partnerlingid on eraldi kastis, mille ülaservas on märge **Reklaam**. Nupp kastis viib Booking.com lehele uues aknas.
+Kui postituses on partnerlinke, ütleme seda kohe pealkirja all. Lingid ise on eraldi kastides märkega „Booking.com partnerlink“ ja nupp kastis viib Booking.com lehele uues aknas.
 
 ## Kellega sa lepingu sõlmid
 

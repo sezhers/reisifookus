@@ -85,6 +85,16 @@ const { post, url } = Astro.props;
       >
         {post.excerpt}
       </p>
+      {
+        post.hasAffiliateLinks && (
+          <p class="max-w-3xl mx-auto -mt-2 mb-8 px-4 sm:px-6 text-sm text-muted">
+            Postituses on partnerlinke. Kui broneerid nende kaudu, võib Reisifookus saada vahendustasu.{' '}
+            <a class="underline" href={getPermalink('/partnerlingid')}>
+              Loe lähemalt
+            </a>
+          </p>
+        )
+      }
 
       {
         post.image ? (

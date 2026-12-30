@@ -31,6 +31,9 @@ export interface Post {
   /** Rendered Astro component factory for the post body. */
   Content?: AstroComponentFactory;
 
+  /** The body contains a <BookingBox>, so the partner-link note is shown. */
+  hasAffiliateLinks?: boolean;
+
   /** Estimated reading time in minutes. */
   readingTime?: number;
 }
