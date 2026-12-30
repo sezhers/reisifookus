@@ -15,6 +15,7 @@ export const footerData = {
       title: 'Reisifookus',
       links: [
         { text: 'Blogi', href: getBlogPermalink() },
+        { text: 'Meist', href: getPermalink('/meist') },
         { text: 'Partnerlingid', href: getPermalink('/partnerlingid') },
         { text: 'Privaatsus', href: getPermalink('/privaatsus') },
       ],
