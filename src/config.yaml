@@ -9,8 +9,8 @@ site:
 # Booking.com affiliate links, used by src/components/affiliate/BookingBox.astro
 affiliate:
   booking:
-    aid: 'LISA-OMA-AID' # TODO: replace with the numeric affiliate ID (the aid= number). Until then links carry no aid.
-    label: 'reisifookus' # Shows up in Booking.com reports, separates this site from majutuseestis.ee
+    aid: '8138388' # Affiliate ID created for reisifookus.ee only
+    label: 'reisifookus' # Shows up in Booking.com reports
 
 # Default SEO metadata
 metadata:
