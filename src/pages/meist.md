@@ -8,7 +8,7 @@ Reisifookus on eestikeelne reisiblogi. Siit leiad sihtkohtade tutvustusi, abi ma
 
 ## Kes lehte peab
 
-Reisifookust peab Red Hornet OÜ. Samale ettevõttele kuulub ka rahateemaline [Rahafookus](https://rahafookus.ee).
+Reisifookust peab [Red Hornet OÜ](https://hornet.ee). Samale ettevõttele kuulub ka rahateemaline [Rahafookus](https://rahafookus.ee).
 
 ## Kuidas leht raha teenib
 
