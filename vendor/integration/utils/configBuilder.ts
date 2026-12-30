@@ -10,6 +10,7 @@ export type Config = {
     blog?: AppBlogConfig;
   };
   ui?: unknown;
+  affiliate?: Partial<AffiliateConfig>;
   analytics?: unknown;
 };
 
@@ -75,6 +76,13 @@ export interface AnalyticsConfig {
       id?: string;
       partytown?: boolean;
     };
+  };
+}
+
+export interface AffiliateConfig {
+  booking: {
+    aid?: string | number;
+    label?: string;
   };
 }
 
@@ -193,6 +201,8 @@ const getAnalytics = (config: Config) => {
   return merge({}, _default, config?.analytics ?? {}) as AnalyticsConfig;
 };
 
+const getAffiliate = (config: Config) => merge({ booking: {} }, config?.affiliate ?? {}) as AffiliateConfig;
+
 export default (config: Config) => ({
   SITE: getSite(config),
   I18N: getI18N(config),
@@ -200,4 +210,5 @@ export default (config: Config) => ({
   APP_BLOG: getAppBlog(config),
   UI: getUI(config),
   ANALYTICS: getAnalytics(config),
+  AFFILIATE: getAffiliate(config),
 });

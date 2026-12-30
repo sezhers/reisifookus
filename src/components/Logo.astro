@@ -1,9 +1,11 @@
 ---
 import { SITE } from 'astrowind:config';
+import icon from '~/assets/favicons/favicon.svg';
 ---
 
 <span
-  class="self-center ml-2 rtl:ml-0 rtl:mr-2 text-2xl md:text-xl font-bold text-gray-900 whitespace-nowrap dark:text-white"
+  class="ml-2 inline-flex items-center gap-2 self-center whitespace-nowrap text-2xl font-bold text-gray-900 rtl:ml-0 rtl:mr-2 md:text-xl dark:text-white"
 >
-  🚀 {SITE?.name}
+  <img src={icon.src} alt="" width="28" height="28" />
+  {SITE?.name}
 </span>

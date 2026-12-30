@@ -15,10 +15,14 @@ const createPath = (...params: string[]) => {
 
 const BASE_PATHNAME = SITE.base || '/';
 
+// Estonian letters lose their dots and tildes in URLs (Lääne-Eesti → laane-eesti);
+// limax on its own would transliterate them the German way (laeaene-eesti).
+const stripDiacritics = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
 export const cleanSlug = (text = '') =>
   trimSlash(text)
     .split('/')
-    .map((slug) => slugify(slug))
+    .map((slug) => slugify(stripDiacritics(slug)))
     .join('/');
 
 export const BLOG_BASE = cleanSlug(APP_BLOG?.list?.pathname);
@@ -26,6 +30,12 @@ export const CATEGORY_BASE = cleanSlug(APP_BLOG?.category?.pathname);
 export const TAG_BASE = cleanSlug(APP_BLOG?.tag?.pathname) || 'tag';
 
 export const POST_PERMALINK_PATTERN = trimSlash(APP_BLOG?.post?.permalink || `${BLOG_BASE}/%slug%`);
+
+/**
+ * Page path as visitors see it. With `build.format: 'file'`, `Astro.url` ends in
+ * `.html` (`/blogi.html`, `/index.html`) during the build.
+ */
+export const cleanPathname = (pathname: string): string => pathname.replace(/(\/index)?\.html$/, '') || '/';
 
 /** */
 export const getCanonical = (path = ''): string | URL => {

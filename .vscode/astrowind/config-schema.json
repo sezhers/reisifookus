@@ -261,6 +261,18 @@
       },
       "required": ["vendors"]
     },
+    "affiliate": {
+      "type": "object",
+      "properties": {
+        "booking": {
+          "type": "object",
+          "properties": {
+            "aid": { "type": ["string", "number"] },
+            "label": { "type": "string" }
+          }
+        }
+      }
+    },
     "ui": {
       "type": "object",
       "properties": {

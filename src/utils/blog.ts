@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import type { Post, Taxonomy } from '~/types';
 import { APP_BLOG } from 'astrowind:config';
+import { CATEGORIES } from '~/data/categories';
 import { cleanSlug, trimSlash, BLOG_BASE, POST_PERMALINK_PATTERN, CATEGORY_BASE, TAG_BASE } from './permalinks';
 
 const generatePermalink = async ({
@@ -97,6 +98,8 @@ const getNormalizedPost = async (post: CollectionEntry<'post'>): Promise<Post> =
 
     Content: Content,
     // or 'content' in case you consume from API
+
+    hasAffiliateLinks: post.body?.includes('<BookingBox') ?? false,
 
     readingTime: remarkPluginFrontmatter?.readingTime,
   };
@@ -200,7 +203,10 @@ export const getStaticPathsBlogCategory = async ({ paginate }: { paginate: Pagin
   if (!isBlogEnabled || !isBlogCategoryRouteEnabled) return [];
 
   const posts = await fetchPosts();
-  const categories: Record<string, Taxonomy> = {};
+  // Start from the full list so every category in the menu has a page, even before its first post.
+  const categories: Record<string, Taxonomy> = Object.fromEntries(
+    CATEGORIES.map(({ slug, title }) => [slug, { slug, title }])
+  );
   posts.map((post) => {
     if (post.category?.slug) {
       categories[post.category.slug] = post.category;

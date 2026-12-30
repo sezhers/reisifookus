@@ -17,10 +17,12 @@ import {
 import { findImage } from '~/utils/images';
 import { truncateAtWord } from '~/utils/utils';
 import type { MetaData } from '~/types';
+import BookingBox from '~/components/affiliate/BookingBox.astro';
 import RelatedPosts from '~/components/blog/RelatedPosts.astro';
 import Breadcrumbs from '~/components/common/Breadcrumbs.astro';
 import StructuredData from '~/components/common/StructuredData.astro';
 import { SITE } from 'astrowind:config';
+import { getAuthorSchema } from '~/data/authors';
 
 export const prerender = true;
 
@@ -71,7 +73,7 @@ const articleSchema = {
   description: post.excerpt,
   datePublished: post.publishDate.toISOString(),
   dateModified: (post.updateDate ?? post.publishDate).toISOString(),
-  ...(post.author ? { author: { '@type': 'Person', name: post.author } } : {}),
+  ...(post.author ? { author: getAuthorSchema(post.author) } : {}),
   publisher: { '@type': 'Organization', name: SITE?.name },
   ...(imageUrl ? { image: imageUrl.startsWith('http') ? imageUrl : new URL(imageUrl, Astro.site).toString() } : {}),
   ...(post.category ? { articleSection: post.category.title } : {}),
@@ -80,8 +82,8 @@ const articleSchema = {
 };
 
 const breadcrumbs = [
-  { text: 'Home', href: getPermalink('/') },
-  ...(isBlogListRouteEnabled ? [{ text: 'Blog', href: getBlogPermalink() }] : []),
+  { text: 'Avaleht', href: getPermalink('/') },
+  ...(isBlogListRouteEnabled ? [{ text: 'Blogi', href: getBlogPermalink() }] : []),
   ...(post.category && isBlogCategoryRouteEnabled
     ? [{ text: post.category.title, href: getPermalink(post.category.slug, 'category') }]
     : []),
@@ -93,7 +95,7 @@ const breadcrumbs = [
   <StructuredData slot="head" schema={articleSchema} />
   <Breadcrumbs bar hideCurrent items={breadcrumbs} />
   <SinglePost post={{ ...post, image: image }} url={url}>
-    {post.Content && <post.Content />}
+    {post.Content && <post.Content components={{ BookingBox }} />}
   </SinglePost>
   <ToBlogLink />
   <RelatedPosts post={post} />

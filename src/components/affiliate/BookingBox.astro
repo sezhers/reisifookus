@@ -1,0 +1,71 @@
+---
+/**
+ * Booking.com link box. Available in every .mdx post without an import. Posts
+ * that use it get one partner-link note under the title (SinglePost.astro):
+ *
+ *   <BookingBox type="sihtkoht" koht="Lissabon" />
+ *   <BookingBox type="hotell" nimi="Hotelli nimi" url="https://www.booking.com/hotel/pt/….html" />
+ *   <BookingBox type="lennud" />
+ *
+ * Optional everywhere: `pealkiri`, `tekst`, `nupp`.
+ */
+import { Icon } from 'astro-icon/components';
+import { getBookingUrl, type BookingLink } from '~/utils/booking';
+
+type Props = BookingLink & {
+  /** Property name, for `type="hotell"`. */
+  nimi?: string;
+  pealkiri?: string;
+  tekst?: string;
+  nupp?: string;
+};
+
+const props = Astro.props as Props;
+const href = getBookingUrl(props);
+
+const defaults = {
+  sihtkoht: {
+    icon: 'tabler:map-pin',
+    pealkiri: `Majutus: ${'koht' in props ? props.koht : ''}`,
+    tekst: 'Võrdle hindu, asukohti ja külastajate hinnanguid oma kuupäevadel.',
+    nupp: 'Vaata majutust',
+  },
+  hotell: {
+    icon: 'tabler:bed',
+    pealkiri: props.nimi ?? 'Majutuskoht',
+    tekst: 'Vaata vabu tube, hindu ja külastajate hinnanguid.',
+    nupp: 'Vaata hindu',
+  },
+  lennud: {
+    icon: 'tabler:plane',
+    pealkiri: 'Otsi lende',
+    tekst: 'Võrdle lennuaegu ja hindu oma kuupäevadel.',
+    nupp: 'Otsi lende',
+  },
+}[props.type];
+
+if (!defaults) throw new Error(`BookingBox: unknown type "${props.type}". Use sihtkoht, hotell or lennud.`);
+
+const { pealkiri = defaults.pealkiri, tekst = defaults.tekst, nupp = defaults.nupp } = props;
+---
+
+<aside
+  aria-label="Booking.com partnerlink"
+  class="not-prose my-8 rounded-xl border border-teal-700/25 bg-teal-50 p-5 text-base sm:p-6 dark:border-teal-300/25 dark:bg-teal-950/40"
+>
+  <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div class="flex gap-3">
+      <Icon name={defaults.icon} class="mt-0.5 h-6 w-6 shrink-0 text-primary dark:text-teal-300" />
+      <div>
+        <p class="text-lg font-bold leading-snug text-heading">{pealkiri}</p>
+        <p class="mt-1 text-muted">{tekst}</p>
+        <p class="mt-2 text-sm text-muted">Booking.com partnerlink</p>
+      </div>
+    </div>
+    <a href={href} target="_blank" rel="sponsored nofollow noopener" class="btn-primary shrink-0 px-6 py-3 md:px-6">
+      {nupp}
+      <Icon name="tabler:external-link" class="ml-2 h-4 w-4" />
+      <span class="sr-only">(avaneb Booking.com lehel uues aknas)</span>
+    </a>
+  </div>
+</aside>

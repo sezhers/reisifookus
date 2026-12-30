@@ -1,0 +1,41 @@
+---
+# Mustand: ei ilmu lehel. Tee sellest koopia ja eemalda rida "draft: true".
+draft: true
+publishDate: 2026-12-30T00:00:00Z
+title: 'Näidispostitus: kõik Booking.com kastid'
+excerpt: 'Kuni 155 tähemärki. See tekst on postituse kaardil ja otsingutulemustes.'
+# image: '~/assets/images/pildi-nimi.jpg'
+# imageAlt: 'Mida pildil näha on'
+category: 'Sihtkohad'
+tags:
+  - linnareis
+---
+
+## Sihtkoht
+
+<BookingBox type="sihtkoht" koht="Lissabon" />
+
+## Kindel hotell
+
+Kleebi `url` väljale hotelli lehe aadress brauserist. Partnerkood lisatakse ise.
+
+<BookingBox
+  type="hotell"
+  nimi="Hotelli nimi"
+  tekst="Üks lause, miks just see koht."
+  url="https://www.booking.com/hotel/pt/hotelli-nimi.et.html?aid=111&label=vana&sid=abc"
+/>
+
+## Lennud
+
+<BookingBox type="lennud" />
+
+## Oma tekstiga
+
+<BookingBox
+  type="sihtkoht"
+  koht="Saaremaa"
+  pealkiri="Ööbimine Saaremaal"
+  tekst="Spaad, talud ja puhkemajad."
+  nupp="Leia koht"
+/>

@@ -7,6 +7,7 @@ import BlogList from '~/components/blog/List.astro';
 import Headline from '~/components/blog/Headline.astro';
 import Pagination from '~/components/blog/Pagination.astro';
 import Breadcrumbs from '~/components/common/Breadcrumbs.astro';
+import { CATEGORIES } from '~/data/categories';
 import { getPermalink, getBlogPermalink } from '~/utils/permalinks';
 
 export const prerender = true;
@@ -19,21 +20,24 @@ type Props = InferGetStaticPropsType<typeof getStaticPaths> & { category: Record
 
 const { page, category } = Astro.props as Props;
 
+const categoryInfo = CATEGORIES.find(({ slug }) => slug === category.slug);
+
 const currentPage = page.currentPage ?? 1;
 
 const breadcrumbs = [
-  { text: 'Home', href: getPermalink('/') },
-  { text: 'Blog', href: getBlogPermalink() },
+  { text: 'Avaleht', href: getPermalink('/') },
+  { text: 'Blogi', href: getBlogPermalink() },
   ...(currentPage > 1
-    ? [{ text: category.title, href: getPermalink(category.slug, 'category') }, { text: `Page ${currentPage}` }]
+    ? [{ text: category.title, href: getPermalink(category.slug, 'category') }, { text: `Lk ${currentPage}` }]
     : [{ text: category.title }]),
 ];
 
 const metadata = {
-  title: `Category '${category.title}' ${currentPage > 1 ? ` — Page ${currentPage}` : ''}`,
-  description: `Articles in the ${category.title} category of the AstroWind blog.`,
+  title: `${category.title}${currentPage > 1 ? ` — Lk ${currentPage}` : ''}`,
+  description: categoryInfo?.description,
   robots: {
-    index: blogCategoryRobots?.index,
+    // Categories without posts exist so that menu links work, but stay out of search results.
+    index: blogCategoryRobots?.index && page.data.length > 0,
     follow: blogCategoryRobots?.follow,
   },
 };
@@ -42,8 +46,20 @@ const metadata = {
 <Layout metadata={metadata}>
   <Breadcrumbs bar items={breadcrumbs} />
   <section class="px-4 md:px-6 py-12 sm:py-16 lg:py-20 mx-auto max-w-4xl">
-    <Headline>{category.title}</Headline>
-    <BlogList posts={page.data} />
+    <Headline subtitle={categoryInfo?.description}>{category.title}</Headline>
+    {
+      page.data.length > 0 ? (
+        <BlogList posts={page.data} />
+      ) : (
+        <p class="text-center text-muted">
+          Siin pole veel ühtegi postitust. Seni vaata{' '}
+          <a class="text-primary underline dark:text-teal-300" href={getBlogPermalink()}>
+            teisi postitusi
+          </a>
+          .
+        </p>
+      )
+    }
     <Pagination prevUrl={page.url.prev} nextUrl={page.url.next} />
   </section>
 </Layout>

@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
+import { CATEGORY_TITLES } from './data/categories';
 
 const metadataDefinition = () =>
   z
@@ -60,9 +61,11 @@ const postCollection = defineCollection({
     /** Alternative text for the cover image. Leave empty for decorative stock photos. */
     imageAlt: z.string().optional(),
 
-    category: z.string().optional(),
+    /** One of the titles in src/data/categories.ts; a typo fails the build. */
+    category: z.enum(CATEGORY_TITLES).optional(),
     tags: z.array(z.string()).optional(),
-    author: z.string().optional(),
+    /** Authors with a section on the about page are listed in src/data/authors.ts. */
+    author: z.string().default('Sergei Ivanov'),
 
     metadata: metadataDefinition(),
   }),

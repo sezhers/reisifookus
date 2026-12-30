@@ -7,4 +7,5 @@ declare module 'astrowind:config' {
   export const APP_BLOG: import('./utils/configBuilder').AppBlogConfig;
   export const UI: import('./utils/configBuilder').UIConfig;
   export const ANALYTICS: import('./utils/configBuilder').AnalyticsConfig;
+  export const AFFILIATE: import('./utils/configBuilder').AffiliateConfig;
 }

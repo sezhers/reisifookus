@@ -1,4 +1,14 @@
-# AstroWind Agent Instructions
+# reisifookus.ee Agent Instructions
+
+## This site
+
+An Estonian travel blog with Booking.com affiliate links, built on the AstroWind template and hosted as a static site on Cloudflare Pages (`wrangler.jsonc`). The rest of this file describes the template.
+
+- **Language:** everything visitors see is in Estonian, including `aria-label`s. Code and comments are in English.
+- **Categories:** `src/data/categories.ts` drives the menu, footer, home page cards and category pages. Post frontmatter must use one of its titles.
+- **Affiliate links:** always use `<BookingBox>` (`src/components/affiliate/BookingBox.astro`), never a bare Booking.com link. It adds the affiliate ID from `affiliate.booking` in `src/config.yaml`, `rel="sponsored nofollow"` and a small "Booking.com partnerlink" line. Posts containing one automatically show a single disclosure note under the title; keep that note, and don't add a label to every box. It works in `.mdx` posts without an import; `src/data/post/naidispostitus.mdx` is an unpublished example of every variant.
+- **URLs:** `build.format: 'file'` keeps URLs without a trailing slash on Cloudflare Pages. Use `cleanPathname()` on `Astro.url.pathname`.
+- **Adding trackers, forms or embeds** makes `src/pages/privaatsus.md` untrue; update it in the same change.
 
 ## Project Overview
 
