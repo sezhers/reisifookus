@@ -22,7 +22,10 @@ export const footerData = {
     },
     {
       title: 'Samast perest',
-      links: [{ text: 'Rahafookus', href: 'https://rahafookus.ee' }],
+      links: [
+        { text: 'Rahafookus', href: 'https://rahafookus.ee' },
+        { text: 'Digifookus', href: 'https://digifookus.ee' },
+      ],
     },
   ],
   secondaryLinks: [],
