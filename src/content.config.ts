@@ -64,7 +64,8 @@ const postCollection = defineCollection({
     /** One of the titles in src/data/categories.ts; a typo fails the build. */
     category: z.enum(CATEGORY_TITLES).optional(),
     tags: z.array(z.string()).optional(),
-    author: z.string().optional(),
+    /** Authors with a section on the about page are listed in src/data/authors.ts. */
+    author: z.string().default('Sergei Ivanov'),
 
     metadata: metadataDefinition(),
   }),

@@ -5,6 +5,7 @@ import Image from '~/components/common/Image.astro';
 import PostTags from '~/components/blog/Tags.astro';
 import SocialShare from '~/components/common/SocialShare.astro';
 
+import { getAuthorUrl } from '~/data/authors';
 import { getPermalink } from '~/utils/permalinks';
 import { getFormattedDate } from '~/utils/utils';
 
@@ -42,8 +43,14 @@ const { post, url } = Astro.props;
             post.author && (
               <>
                 {' '}
-                · <Icon name="tabler:user" class="w-4 h-4 inline-block -mt-0.5 dark:text-gray-400" />
-                <span class="inline-block">{post.author}</span>
+                · <Icon name="tabler:user" class="mr-1 w-4 h-4 inline-block -mt-0.5 dark:text-gray-400" />
+                {getAuthorUrl(post.author) ? (
+                  <a class="inline-block hover:underline" rel="author" href={getAuthorUrl(post.author)}>
+                    {post.author}
+                  </a>
+                ) : (
+                  <span class="inline-block">{post.author}</span>
+                )}
               </>
             )
           }

@@ -1,0 +1,28 @@
+---
+title: 'Meist'
+description: 'Mis on Reisifookus, kes seda kirjutab ja kuidas leht raha teenib.'
+layout: '~/layouts/MarkdownLayout.astro'
+---
+
+import StructuredData from '~/components/common/StructuredData.astro';
+import { getAuthorSchema } from '~/data/authors';
+
+<StructuredData schema={{ '@context': 'https://schema.org', ...getAuthorSchema('Sergei Ivanov') }} />
+
+Reisifookus on eestikeelne reisiblogi. Siit leiad sihtkohtade tutvustusi, abi majutuse ja lendude valimisel ning praktilisi nippe reisi planeerimiseks.
+
+<h2 id="sergei-ivanov" class="scroll-mt-24">
+  Autor: Sergei Ivanov
+</h2>
+
+Sergei Ivanov on reisihuviline ja Eesti SEO-spetsialist, kellel on üle kümne aasta kogemust rahvusvahelistes projektides. Ta on Reisifookuse põhiautor ning Red Hornet OÜ omanik ja juhatuse liige.
+
+Varem on Sergei juhtinud SEO-valdkonda krüptoportaalis 99Bitcoins ja SEO-agentuuris Serphead, kus ta oli ka tegevjuht, ning töötanud SEO vanemjuhina ettevõttes Currency.com.
+
+## Kes lehte peab
+
+Reisifookust peab [Red Hornet OÜ](https://hornet.ee). Samale ettevõttele kuulub ka rahateemaline [Rahafookus](https://rahafookus.ee).
+
+## Kuidas leht raha teenib
+
+Osa postitusi sisaldab Booking.com partnerlinke, mis on märgitud sõnaga **Reklaam**. Kui broneerid sellise lingi kaudu, võib Reisifookus saada vahendustasu. Loe lähemalt lehelt [Reklaam ja partnerlingid](/partnerlingid).
